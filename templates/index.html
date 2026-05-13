@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Neural Cryptography System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page">
+
+    <header>
+        <span class="badge">Deep Learning Security Demo</span>
+        <h1>Neural Encryption & Decryption System</h1>
+        <p>
+            Alice encrypts the message, Bob decrypts it using the secret key,
+            while Eve tries to attack without access to the key.
+        </p>
+    </header>
+
+    <section class="card input-card">
+        <form method="POST">
+            <label>Enter a message to encrypt</label>
+            <textarea name="message" placeholder="Example: your verification code is 483921" required></textarea>
+            <button type="submit">Encrypt & Decrypt</button>
+        </form>
+    </section>
+
+    {% if result %}
+    <section class="workflow">
+        <div class="step">
+            <h3>📩 Original Message</h3>
+            <p>{{ result.original }}</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step alice">
+            <h3>🔐 Alice Cipher</h3>
+            <p>{{ result.cipher }}</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step bob">
+            <h3>🔓 Bob Decrypted</h3>
+            <p>{{ result.bob }}</p>
+        </div>
+
+        <div class="step eve">
+            <h3>🚫 Eve Attempt</h3>
+            <p>{{ result.eve }}</p>
+        </div>
+    </section>
+
+    <section class="details">
+        <div>
+            <h4>Secret Key Preview</h4>
+            <p>{{ result.key }}...</p>
+        </div>
+        <div>
+            <h4>System Goal</h4>
+            <p>Bob should reconstruct the message correctly while Eve produces corrupted output.</p>
+        </div>
+    </section>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
